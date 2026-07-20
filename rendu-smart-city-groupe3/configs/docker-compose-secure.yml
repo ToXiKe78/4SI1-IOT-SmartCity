@@ -1,0 +1,15 @@
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    ports:
+      - "8883:8883"
+    volumes:
+      - ./mosquitto_secure.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./aclfile:/mosquitto/config/aclfile:ro
+      - ./certs:/mosquitto/certs:ro
+  reverse-proxy:
+    image: nginx:stable
+    ports:
+      - "443:443"
+    volumes:
+      - ./nginx_api_tls.conf:/etc/nginx/conf.d/default.conf:ro

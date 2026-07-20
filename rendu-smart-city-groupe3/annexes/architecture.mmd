@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph Terrain[Zone terrain Smart City]
+    C[Caméra Axis M1034]
+    S[Capteurs urbains]
+    G[Gateway IoT durcie]
+  end
+  subgraph DMZ[DMZ IoT]
+    B[Broker MQTT TLS 8883]
+    R[Reverse proxy API TLS]
+  end
+  subgraph Cloud[Cloud / SOC]
+    A[API Backend RBAC]
+    D[(Base données chiffrée)]
+    SIEM[SIEM / supervision]
+  end
+  OP[Application Android opérateur]
+  C --> G
+  S --> G
+  G -- mTLS MQTT --> B
+  OP -- HTTPS + OAuth2/OIDC --> R
+  R --> A
+  B --> A
+  A --> D
+  A --> SIEM
+  B --> SIEM

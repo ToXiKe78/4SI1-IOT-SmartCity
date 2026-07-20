@@ -1,0 +1,7 @@
+ID;Composant;Description;CVSS;Priorité;STRIDE;Délai;Recommandation
+VULN-01;Firmware Axis;CVE-2018-10661 - contournement de contrôle d'accès sur caméras Axis exposées;9.8;Critique;Spoofing / Elevation of Privilege;Court terme;Restreindre exposition réseau, filtrage IP/VPN, mise à  jour firmware Axis, durcissement comptes et journaux
+VULN-02;Firmware Axis;CVE-2018-10660 - injection de commandes shell via composant CGI vulnérable;9.8;Critique;Tampering / EoP;Court terme;Mise à  jour firmware, désactivation CGI legacy, validation stricte des entrées, supervision commandes anormales
+VULN-03;Application Android;Secrets, endpoints ou logique de vérification récupérables après décompilation de l'APK;7.5;Élevé;Information Disclosure;Court terme;Ne jamais embarquer de secrets, stockage Keystore, chiffrement local, obfuscation non considérée comme contrôle principal
+VULN-04;Broker MQTT;Transport MQTT en clair et authentification faible sur flux capteurs urbains;8.1;Élevé;Information Disclosure / Tampering;Moyen terme;MQTTS 8883, certificats clients, ACL par topic, rotation des secrets, journalisation
+VULN-05;API Cloud;Contrôle d'autorisation insuffisant sur ressources /devices et /alerts (risque IDOR);8.2;Élevé;Tampering / Repudiation;Court terme;RBAC côté serveur, contrôle propriétaire ressource, tests automatisés d'autorisation, audit trails
+VULN-06;Chaà®ne de mise à  jour;Absence de preuve de signature firmware et rollback protection;6.8;Moyen;Tampering;Long terme;Signature firmware, secure boot, version monotone, validation intégrité avant flash

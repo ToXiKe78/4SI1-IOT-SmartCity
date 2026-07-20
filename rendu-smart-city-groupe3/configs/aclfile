@@ -1,0 +1,8 @@
+# ACL par rôle / équipement
+user gateway-001
+ topic readwrite city/gateway/001/#
+ topic read city/config/global
+
+user operator-api
+ topic read city/+/+/telemetry
+ topic write city/+/+/command
